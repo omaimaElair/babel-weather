@@ -1,7 +1,9 @@
 package com.oumaima.babelweather.di
 
+import com.oumaima.babelweather.data.repository.DefaultCityRepository
 import com.oumaima.babelweather.data.repository.DefaultGeocodingRepository
 import com.oumaima.babelweather.data.repository.DefaultWeatherRepository
+import com.oumaima.babelweather.domain.repository.CityRepository
 import com.oumaima.babelweather.domain.repository.GeocodingRepository
 import com.oumaima.babelweather.domain.repository.WeatherRepository
 import dagger.Binds
@@ -19,6 +21,9 @@ abstract class RepositoryModule {
 
     @Singleton
     @Binds
-    abstract fun bindGeoLocationRepository(repo: DefaultGeocodingRepository): GeocodingRepository
+    abstract fun bindGeocodingRepository(repo: DefaultGeocodingRepository): GeocodingRepository
+ @Singleton
+    @Binds
+    abstract fun bindCityRepository(repo: DefaultCityRepository): CityRepository
 }
 
