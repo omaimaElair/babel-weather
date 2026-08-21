@@ -1,3 +1,6 @@
 <resources>
     <string name="app_name">Babel Weather</string>
+    <string name="no_cities_found">No cities found</string>
+    <string name="weather_unavailable">Weather unavailable</string>
+    <string name="search_city">Search city</string>
 </resources>
