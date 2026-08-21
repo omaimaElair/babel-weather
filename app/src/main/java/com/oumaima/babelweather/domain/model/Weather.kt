@@ -20,18 +20,11 @@ data class DailyWeather(
 )
 
 enum class WeatherState {
-    CLEAR_SKY,
-    MAINLY_CLEAR_OR_CLOUDY,
+    CLEAR,
+    CLOUDY,
     FOG,
-    DRIZZLE,
-    FREEZING_DRIZZLE,
     RAIN,
-    FREEZING_RAIN,
-    SNOW_FALL,
-    SNOW_GRAINS,
-    RAIN_SHOWERS,
-    SNOW_SHOWERS,
+    SNOW,
     THUNDERSTORM,
-    THUNDERSTORM_WITH_HAIL,
     UNKNOWN
 }

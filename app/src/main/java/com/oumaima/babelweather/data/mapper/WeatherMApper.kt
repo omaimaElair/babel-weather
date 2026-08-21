@@ -33,19 +33,20 @@ fun DailyDto.toDailyWeather(): List<DailyWeather> {
 
 fun codeToState(code: Int?): WeatherState {
     return when (code) {
-        0 -> WeatherState.CLEAR_SKY
-        1, 2, 3 -> WeatherState.MAINLY_CLEAR_OR_CLOUDY
+        0 -> WeatherState.CLEAR
+        1, 2, 3 -> WeatherState.CLOUDY
         45, 48 -> WeatherState.FOG
-        51, 53, 55 -> WeatherState.DRIZZLE
-        56, 57 -> WeatherState.FREEZING_DRIZZLE
-        61, 63, 65 -> WeatherState.RAIN
-        66, 67 -> WeatherState.FREEZING_RAIN
-        71, 73, 75 -> WeatherState.SNOW_FALL
-        77 -> WeatherState.SNOW_GRAINS
-        80, 81, 82 -> WeatherState.RAIN_SHOWERS
-        85, 86 -> WeatherState.SNOW_SHOWERS
-        95 -> WeatherState.THUNDERSTORM
-        96, 99 -> WeatherState.THUNDERSTORM_WITH_HAIL
+        51, 53, 55,
+        56, 57,
+        61, 63, 65,
+        66, 67,
+        80, 81, 82 -> WeatherState.RAIN
+
+        71, 73, 75,
+        77,
+        85, 86 -> WeatherState.SNOW
+
+        95, 96, 99 -> WeatherState.THUNDERSTORM
         else -> WeatherState.UNKNOWN
     }
 }
