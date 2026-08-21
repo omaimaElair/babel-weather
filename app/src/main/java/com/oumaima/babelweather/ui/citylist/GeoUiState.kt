@@ -1,7 +1,6 @@
-package com.oumaima.babelweather.ui.geocoding
+package com.oumaima.babelweather.ui.citylist
 
 import com.oumaima.babelweather.domain.model.City
-import com.oumaima.babelweather.domain.model.Weather
 
 sealed interface GeoUiState {
     object Idle : GeoUiState
