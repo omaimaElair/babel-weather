@@ -44,6 +44,8 @@ class CityListViewModel @Inject constructor(
     private val _citySearchQuery: MutableStateFlow<String> = MutableStateFlow("")
     val citySearchQuery: StateFlow<String> = _citySearchQuery.asStateFlow()
 
+    private val isFirstCall:MutableStateFlow<Boolean> = MutableStateFlow(true)
+
     init {
         loadInitialWeather()
     }
@@ -52,8 +54,13 @@ class CityListViewModel @Inject constructor(
         cities,
         _weatherByCityId,
         _isRefreshing,
-        _citySearchQuery
-    ) { cities, weatherMap, isRefreshing, searchQuery ->
+        _citySearchQuery,
+        isFirstCall
+
+    ) { cities, weatherMap, isRefreshing, searchQuery,isFirstCall ->
+        if(isFirstCall){
+            return@combine CityListUiState.Loading
+        }
         val filteredCities =
             if (searchQuery.isNotEmpty()) cities.filter { city ->
                 city.name.contains(
@@ -81,6 +88,7 @@ class CityListViewModel @Inject constructor(
         viewModelScope.launch {
             val initialCities = cities.first { it.isNotEmpty() }
             getCitiesWeather(initialCities)
+            isFirstCall.value=false
         }
     }
 
